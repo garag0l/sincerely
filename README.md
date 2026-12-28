@@ -1,16 +1,21 @@
-<p align="center"><img src="docs/hero.svg" alt="Sincerely: a cream envelope with a red wax seal. Does it sound like you wrote it?" width="720"></p>
+# Sincerely
 
-**Does your cover letter sound like AI? Find out in two seconds.** Paste it, get a score out of 100 and every line that gave it away. Works on LinkedIn posts, emails and READMEs too. Offline, no account, the text never leaves your machine.
+Check whether your cover letter sounds like AI. Sincerely scores it out of 100 and shows every line that gave it away. It reads LinkedIn posts, emails and READMEs too.
 
-**Try it now: [sincerely.muratbekgi.com](https://sincerely.muratbekgi.com)**
+**[Try it in your browser](https://sincerely.muratbekgi.com)**. Your text never leaves the page.
 
-[![CI](https://github.com/garag0l/sincerely/actions/workflows/ci.yml/badge.svg)](https://github.com/garag0l/sincerely/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://claude.com/claude-code)
-[![Works with Claude.app](https://img.shields.io/badge/works%20with-Claude.app-d97757)](https://claude.ai)
-[![GitHub stars](https://img.shields.io/github/stars/garag0l/sincerely?style=flat)](https://github.com/garag0l/sincerely/stargazers)
+[![CI](https://github.com/garag0l/sincerely/actions/workflows/ci.yml/badge.svg)](https://github.com/garag0l/sincerely/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![sincerely.py scoring a template cover letter 0 out of 100 and listing every tell](docs/demo.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-dark.svg">
+  <img src="docs/readme-light.svg" width="760" alt="A sentence from a template cover letter with the stock phrases highlighted. It scores 0 out of 100.">
+</picture>
+
+```bash
+npx skills add garag0l/sincerely
+```
+
+That adds it to Claude Code and other coding agents as a skill. [Other ways to install](#install)
 
 ## Why this exists
 
@@ -98,6 +103,14 @@ CI runs on Ubuntu and Windows, Python 3.11 and 3.13. Tests cover the six example
 ## Adding a tell
 
 Put the phrase in the right category in `scripts/tells.json`, copy it to `web/tells.json`, run the tests. Pull requests welcome; the bar is "a reader who has seen a lot of generated text would notice this phrase."
+
+## More from Murat Bekgi
+
+- [resume-tailor](https://github.com/garag0l/resume-tailor): resume against a job post
+- [palette-kit](https://github.com/garag0l/palette-kit): color palettes with contrast checks
+- [readme-hero](https://github.com/garag0l/readme-hero): animated terminal for a README
+
+I'm a penetration tester and write about security at [muratbekgi.com](https://muratbekgi.com).
 
 ## License
 
