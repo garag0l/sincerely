@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sincerely: does your cover letter sound like AI?</title>
+<meta name="description" content="Paste a cover letter, LinkedIn post, email or README. Sincerely finds the phrases and habits that mark generated text and scores it out of 100. Runs in your browser; nothing is sent anywhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3ead8'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23a3271f'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='Georgia' font-size='12' fill='%23f3ead8'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--paper:#f6f1e7;--ink:#1d2430;--ink-2:#4a5260;--rule:#d9d0bf;--wax:#a3271f;--wax-2:#7d1b15;--ok:#2f6b3a;--warn:#9a6b00;--card:#fffdf8;}
+  @media (prefers-color-scheme:dark){:root{--paper:#15181d;--ink:#ece6da;--ink-2:#aaa397;--rule:#2d323b;--card:#1c2026;--ok:#7bc47f;--warn:#e0b14a;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  header{max-width:960px;margin:0 auto;padding:40px 20px 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .seal{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c8443a,var(--wax) 55%,var(--wax-2));display:inline-grid;place-items:center;color:#f6f1e7;font-weight:700;font-size:15px;transform:translateY(5px)}
+  h1{font-size:34px;font-weight:600;letter-spacing:-.01em;margin:0}
+  .tag{color:var(--ink-2);margin:0 0 0 auto;font-size:16px}
+  main{max-width:960px;margin:0 auto;padding:12px 20px 60px}
+  .lede{font-size:20px;max-width:62ch;margin:14px 0 26px}
+  .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .modes label{border:1px solid var(--rule);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--card);font-size:15px}
+  .modes input{display:none}
+  .modes input:checked+span{color:var(--paper)}
+  .modes label:has(input:checked){background:var(--ink);border-color:var(--ink)}
+  .modes label:has(input:checked) span{color:var(--paper)}
+  textarea{width:100%;min-height:300px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+  textarea:focus{outline:2px solid var(--wax);outline-offset:2px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 28px}
+  .row input[type=text]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+  button{background:var(--wax);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:inherit;font-size:16px;cursor:pointer}
+  button:hover{background:var(--wax-2)}
+  button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--rule)}
+  .score{display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:center;padding:22px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+  .num{font-size:64px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+  .num small{font-size:20px;color:var(--ink-2);font-weight:400}
+  .verdict{font-size:22px;margin:0 0 4px}
+  .meta{color:var(--ink-2);margin:0;font-size:15px}
+  .bar{height:6px;background:var(--rule);border-radius:3px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--wax);width:0;transition:width .5s ease}
+  h2{font-size:18px;font-weight:600;margin:30px 0 8px;color:var(--ink-2);letter-spacing:.02em}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  td{padding:9px 8px;border-top:1px solid var(--rule);vertical-align:top}
+  td.p{width:52px;color:var(--wax);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.c{width:140px;color:var(--ink-2)}
+  td.q{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+  .ok{color:var(--ok)}
+  .fix{margin-top:26px;padding:16px 18px;border-left:3px solid var(--wax);background:var(--card);border-radius:0 10px 10px 0}
+  footer{max-width:960px;margin:0 auto;padding:20px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--rule)}
+  footer a{color:inherit}
+  .hidden{display:none}
+  mark{background:transparent;color:var(--wax);text-decoration:underline wavy var(--wax);text-underline-offset:3px}
+  .preview{white-space:pre-wrap;padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--card);font:16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<header>
+  <span class="seal" aria-hidden="true">S</span>
+  <h1>Sincerely</h1>
+  <p class="tag">Does it sound like you wrote it?</p>
+</header>
+<main>
+  <p class="lede">Paste a cover letter, a LinkedIn post, an email or a README. You get a score out of 100 and every line that gave it away. It runs in this tab; the text never leaves your browser.</p>
+
+  <div class="modes" role="radiogroup" aria-label="What kind of text">
+    <label><input type="radio" name="mode" value="cover-letter" checked><span>Cover letter</span></label>
+    <label><input type="radio" name="mode" value="linkedin"><span>LinkedIn post</span></label>
+    <label><input type="radio" name="mode" value="email"><span>Email</span></label>
+    <label><input type="radio" name="mode" value="readme"><span>README</span></label>
+  </div>
+
+  <textarea id="text" placeholder="Dear Hiring Manager, I am writing to express my strong interest in..." spellcheck="false"></textarea>
+
+  <div class="row">
+    <input type="text" id="company" placeholder="Employer name (cover letters): checks the letter names them">
+    <button id="run">Score it</button>
+    <button id="humanize" class="ghost">Humanize</button>
+    <button id="sample" class="ghost">Try a sample</button>
+  </div>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <div class="score">
+      <div class="num"><span id="num">0</span><small>/100</small></div>
+      <div>
+        <p class="verdict" id="verdict"></p>
+        <p class="meta" id="meta"></p>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+    </div>
+
+    <h2>Habits</h2>
+    <table id="issues"></table>
+
+    <h2>Phrases</h2>
+    <table id="phrases"></table>
+
+    <h2>Marked up</h2>
+    <div class="preview" id="preview"></div>
+
+    <section id="hum" class="hidden">
+      <h2>Humanized</h2>
+      <p class="meta" id="humMeta"></p>
+      <div class="preview" id="humText"></div>
+      <div class="row"><button id="useHum" class="ghost">Put it in the editor</button><button id="copyHum" class="ghost">Copy</button></div>
+      <p class="meta">Filler is gone. Every <b>[be specific: …]</b> is where a fact goes: a number, a name, a date, a thing you did. Fill them, then score again.</p>
+    </section>
+
+    <div class="fix">For each flagged line, say the specific thing that happened instead of the phrase that stands in for it. A number, a name, a date, a thing you did. If a person reads it and believes you wrote it, you are done.</div>
+  </section>
+</main>
+<footer>
+  Same rules as the <a href="https://github.com/garag0l/sincerely">Sincerely Claude skill</a>; the phrase list is one shared file. Built by <a href="https://muratbekgi.com">Murat Bekgi</a>. No analytics, no storage, no requests after the page loads.
+</footer>
+
+<script>
+(async function () {
+  const DATA = await (await fetch('tells.json')).json();
+  const CATS = DATA.categories, W = DATA.weights, MODES = DATA.modes, PASS = 70;
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]/gu;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const RX = [];
+  for (const [cat, list] of Object.entries(CATS)) for (const p of list)
+    RX.push({cat, p, rx: new RegExp('(?<![\\w-])' + esc(p).replace(/\\ /g, '\\s+').replace(/'/g, "['’]") + '(?![\\w-])', 'gi')});
+  RX.sort((a, b) => b.p.length - a.p.length);
+
+  const words = t => (t.match(/[A-Za-z][A-Za-z'’-]*/g) || []);
+  const sentences = t => t.trim().replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z"'(\[])/).filter(s => s.trim());
+  const paragraphs = t => t.trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const GREET = /^(subject\s*:.*|(hi|hello|hey|dear|good (morning|afternoon|evening))\b[^\n]*[,:!]?\s*)$/i;
+  function stripPreamble(t) {
+    const lines = t.trim().split('\n');
+    while (lines.length && (!lines[0].trim() || GREET.test(lines[0].trim()))) lines.shift();
+    return lines.join('\n').replace(EMOJI, '').replace(/^[\s\ufe0f]+/, '');
+  }
+  const lineOf = (t, i) => (t.slice(0, i).match(/\n/g) || []).length + 1;
+
+  function findPhrases(t) {
+    const hits = [], taken = [];
+    for (const {cat, p, rx} of RX) {
+      rx.lastIndex = 0; let m;
+      while ((m = rx.exec(t))) {
+        const a = m.index, b = a + m[0].length;
+        if (taken.some(([x, y]) => (x <= a && a < y) || (x < b && b <= y))) continue;
+        taken.push([a, b]);
+        hits.push({cat, p, text: m[0], line: lineOf(t, a), pos: a, end: b, w: W[cat]});
+      }
+    }
+    return hits.sort((x, y) => x.pos - y.pos);
+  }
+
+  function structural(t, mode, company) {
+    const cfg = MODES[mode], out = [], push = (check, detail, penalty) => out.push({check, detail, penalty});
+    if (mode === 'readme') t = t.replace(/```[\s\S]*?```/g, '```\n```');
+    const w = words(t), n = w.length, sents = sentences(t), paras = paragraphs(t), low = t.toLowerCase();
+    if (n < cfg.min_words) push('length', `${n} words; a ${cfg.label} usually needs at least ${cfg.min_words}`, 6);
+    else if (n > cfg.max_words) push('length', `${n} words; a ${cfg.label} over ${cfg.max_words} rarely gets read to the end`, 6);
+    const em = (t.match(/[\u2014\u2013]/g) || []).length + (t.match(/(?<=\S) --? (?=\S)/g) || []).length;
+    if (em) push('dashes', `${em} em/en dash${em > 1 ? 'es' : ''} used as punctuation; the single strongest tell of 2025-era generated text`, Math.min(15, 5 * em));
+    const body = stripPreamble(t), bs = sentences(body), first = (paragraphs(body)[0] || body).toLowerCase(), fs = (bs[0] || body).toLowerCase();
+    for (const op of cfg.openers || []) if (fs.startsWith(op) || first.startsWith(op) || (mode === 'cover-letter' && fs.includes(op))) { push('opener', `opens with "${op}", the same first line as thousands of others`, 10); break; }
+    for (const s of cfg.salutations || []) if (low.slice(0, 200).includes(s)) { push('salutation', `"${s}" says you did not find out who reads this`, 6); break; }
+    const last = paras.slice(-2).join(' ').toLowerCase();
+    for (const c of cfg.closers || []) if (last.includes(c)) { push('closer', `ends on "${c}"; stock closers read as a template`, 6); break; }
+    const triads = sents.filter(s => /\w+, \w+,? and \w+/.test(s)).length;
+    if (sents.length && triads >= 3 && triads / sents.length > 0.4) push('rule of three', `${triads} of ${sents.length} sentences list exactly three things`, 6);
+    if (sents.length >= 6) {
+      const lens = sents.map(s => words(s).length), mean = lens.reduce((a, b) => a + b, 0) / lens.length;
+      const sd = Math.sqrt(lens.reduce((a, l) => a + (l - mean) ** 2, 0) / lens.length);
+      if (mean > 12 && sd < 4) push('rhythm', `sentences all run ${mean | 0} words, give or take ${sd | 0}; people vary more`, 6);
+    }
+    if (['cover-letter', 'email', 'linkedin'].includes(mode) && sents.length >= 4) {
+      const io = sents.filter(s => /^(i|i'm|i’m|i've|i’ve|my)\b/i.test(s.trim())).length;
+      if (io / sents.length > (cfg.i_opener_max_ratio ?? 0.7)) push('I-openers', `${io} of ${sents.length} sentences start with I/my; the reader hears about you, not about them`, 8);
+    }
+    if (mode === 'cover-letter' && cfg.require_company) {
+      if (company) { if (!low.includes(company.toLowerCase())) push('company', `never names ${company}; this letter could go to anyone`, 12); }
+      else if (/\byour (company|organization|organisation|team|firm)\b/.test(low) && !/\bat [A-Z][\w&.-]+/.test(t)) push('company', 'says "your company" and names no employer; this letter could go to anyone', 10);
+    }
+    if (['cover-letter', 'linkedin'].includes(mode) && n > 100 && !/\b\d[\d,.%]*\b/.test(t)) push('specifics', 'no numbers anywhere; nothing here is measurable', 6);
+    if (mode === 'linkedin') {
+      const tags = (t.match(/(?<!\w)#[A-Za-z]\w*/g) || []).length; if (tags > cfg.max_hashtags) push('hashtags', `${tags} hashtags; more than ${cfg.max_hashtags} reads as reach-farming`, 5);
+      const emc = (t.match(EMOJI) || []).length; if (emc > cfg.max_emoji) push('emoji', `${emc} emoji; bullets made of rockets are a template`, 5);
+      if (paras.length >= 5) { const ol = paras.filter(p => sentences(p).length <= 1).length; if (ol / paras.length >= cfg.max_one_line_paragraph_ratio) push('broetry', `${ol} of ${paras.length} paragraphs are one line; the one-sentence-per-line format is the format of engagement bait`, 8); }
+    }
+    if (mode === 'email' && cfg.require_ask && !t.includes('?') && !/\b(could you|can you|would you|please|let me know|send|confirm|reply)\b/.test(low)) push('ask', 'no question and no request; the reader cannot tell what you want', 8);
+    if (mode === 'readme') {
+      if (!/^#+\s*(install|installation|getting started|setup|quick ?start)/im.test(t)) push('install', 'no Install or Getting started section', 8);
+      if (!/^#+\s*(usage|example|examples|how to use|quick ?start)/im.test(t) && !t.includes('```')) push('usage', 'no Usage section and no code block; show the thing being used', 8);
+      const badges = (t.match(/!\[[^\]]*\]\(https?:\/\/img\.shields\.io/g) || []).length; if (badges > cfg.max_badges) push('badges', `${badges} shields badges; past ${cfg.max_badges} they are wallpaper`, 4);
+      const eh = t.split('\n').filter(l => l.startsWith('#') && EMOJI.test(l)).length; EMOJI.lastIndex = 0; if (eh > cfg.max_emoji_headings) push('emoji headings', `${eh} headings start with an emoji`, 4);
+      if (/\b(features|key features)\b/i.test(t) && (t.match(/^\s*[-*]\s+\*\*/gm) || []).length >= 6) push('feature wall', 'a bold-lead bullet wall under Features; say what it does in a sentence instead', 5);
+    }
+    return out;
+  }
+
+  function score(t, mode, company) {
+    const hits = findPhrases(t), issues = structural(t, mode, company), n = Math.max(1, words(t).length);
+    let pp = hits.reduce((a, h) => a + h.w, 0);
+    if (n > 250) pp *= 250 / n; else if (n < 150) pp *= Math.min(2, 150 / n);
+    const total = Math.min(100, pp + issues.reduce((a, i) => a + i.penalty, 0));
+    const s = Math.round(100 - total);
+    const verdict = s >= 90 ? 'sounds like a person' : s >= PASS ? 'mostly human, a few tells' : s >= 40 ? 'reads as generated; rewrite the flagged lines' : 'this is a template; start over from what actually happened';
+    return {score: s, verdict, pass: s >= PASS, hits, issues, words: words(t).length, sentences: sentences(t).length, label: MODES[mode].label};
+  }
+
+  const $ = id => document.getElementById(id);
+  const h = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  function render(t, r) {
+    $('result').classList.remove('hidden');
+    $('num').textContent = r.score; $('num').className = r.pass ? 'ok' : '';
+    $('verdict').textContent = r.verdict;
+    $('meta').textContent = `${r.label}, ${r.words} words, ${r.sentences} sentences, ${r.hits.length} flagged phrase${r.hits.length === 1 ? '' : 's'}`;
+    $('bar').style.width = r.score + '%';
+    $('issues').innerHTML = r.issues.length ? r.issues.map(i => `<tr><td class="p">-${i.penalty}</td><td class="c">${h(i.check)}</td><td>${h(i.detail)}</td></tr>`).join('') : '<tr><td class="ok">None.</td></tr>';
+    $('phrases').innerHTML = r.hits.length ? r.hits.map(x => `<tr><td class="p">-${x.w}</td><td class="c">line ${x.line}, ${h(x.cat.replace('_', ' '))}</td><td class="q">${h(x.text)}</td></tr>`).join('') : '<tr><td class="ok">None.</td></tr>';
+    let out = '', i = 0;
+    for (const x of r.hits) { out += h(t.slice(i, x.pos)) + '<mark>' + h(t.slice(x.pos, x.end)) + '</mark>'; i = x.end; }
+    $('preview').innerHTML = out + h(t.slice(i));
+    $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  const mode = () => document.querySelector('input[name=mode]:checked').value;
+  $('run').onclick = () => { const t = $('text').value; if (!t.trim()) return; render(t, score(t, mode(), $('company').value.trim() || null)); };
+  const SAMPLES = {
+    'cover-letter': 'Dear Hiring Manager,\n\nI am writing to express my strong interest in the Senior Security Engineer position at your company. As a highly motivated and results-driven professional with a proven track record of success, I believe I would be a valuable asset to your dynamic team.\n\nThroughout my career, I have leveraged cutting-edge tools to navigate the ever-evolving landscape of cybersecurity. I am passionate about delivering robust, seamless, and innovative solutions in a fast-paced environment — whether it\'s threat modeling, penetration testing, or incident response.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nSincerely,\nApplicant',
+    'linkedin': '🚀 I\'m thrilled to announce that I\'ve accepted a new role!\n\nThis journey has been nothing short of transformative.\n\nHere\'s the thing: cybersecurity is an ever-evolving landscape.\n\nAnd navigating it requires resilience, curiosity, and grit.\n\nTruly humbled. Truly excited. 🙏\n\nAgree? Drop a comment below! 👇\n\n#cybersecurity #newbeginnings #grateful #leadership #growth',
+    'email': 'Subject: Quick question\n\nHi Dana,\n\nI hope this email finds you well! I wanted to reach out and touch base regarding the security review we discussed. I truly appreciate you taking the time to read this.\n\nI believe there is a tremendous opportunity to leverage our combined expertise to deliver a robust and comprehensive solution. Please do not hesitate to reach out if you have any questions.\n\nLooking forward to hearing from you at your earliest convenience.\n\nBest regards,\nSam',
+    'readme': '# 🚀 SuperTool\n\nWelcome to SuperTool, a blazing fast, robust, and comprehensive solution that seamlessly empowers developers to unlock next-level productivity.\n\n## ✨ Features\n\n- **Lightning fast** performance\n- **Seamless** integration\n- **Robust** error handling\n- **Comprehensive** documentation\n- **Cutting-edge** architecture\n- **Effortless** setup\n\nSuperTool is a game-changer. Whether you\'re a beginner or an expert, look no further.\n\nHappy coding! ❤️'
+  };
+  $('sample').onclick = () => { $('text').value = SAMPLES[mode()]; $('company').value = ''; $('run').click(); };
+
+  const DROP = new Set(['intensifier', 'connective']);
+  const PROMPTS = { opener: '[Open with the one thing only you can say to this reader.]', closer: '[End on the next step: a date, a question, or what you will send.]', salutation: '[Dear <the name of the person who reads this>,]' };
+  const phraseRx = (p, flags) => new RegExp('(?<![\\w-])' + esc(p).replace(/\\ /g, '\\s+').replace(/'/g, "['’]") + '(?![\\w-])', flags);
+  function humanize(t, mode) {
+    const cfg = MODES[mode], edits = [];
+    let out = t.replace(/\s*[\u2014\u2013]\s*/g, m => { edits.push({kind: 'dash'}); return ', '; }).replace(/(?<=\S) --? (?=\S)/g, () => { edits.push({kind: 'dash'}); return ', '; });
+    for (const sal of cfg.salutations || []) { const m = out.match(new RegExp('^[ \\t]*' + esc(sal) + '[,:]?[ \\t]*$', 'im')); if (m) { edits.push({kind: 'salutation'}); out = out.slice(0, m.index) + PROMPTS.salutation + out.slice(m.index + m[0].length); break; } }
+    const replaceSentence = (block, phrases, key, first) => {
+      const sents = block.trim().split(/(?<=[.!?])\s+/); const order = first ? sents.map((_, i) => i) : sents.map((_, i) => sents.length - 1 - i);
+      for (const i of order) { const low = sents[i].toLowerCase(); if (phrases.some(p => low.includes(p))) { edits.push({kind: key}); sents[i] = PROMPTS[key]; return sents.join(' '); } }
+      return block;
+    };
+    const paras = out.split(/(\n\s*\n)/); const body = [];
+    for (let i = 0; i < paras.length; i += 2) { const p = paras[i].trim(); if (p && !GREET.test(p) && !p.startsWith('[Dear')) body.push(i); }
+    if (body.length && cfg.openers) paras[body[0]] = replaceSentence(paras[body[0]], cfg.openers, 'opener', true);
+    if (cfg.closers) for (const i of body.slice().reverse().slice(0, 2)) { const n = edits.length; paras[i] = replaceSentence(paras[i], cfg.closers, 'closer', false); if (edits.length > n) break; }
+    out = paras.join('');
+    const hits = findPhrases(out).sort((a, b) => b.p.length - a.p.length);
+    for (const h of hits) {
+      if (DROP.has(h.cat)) { out = out.replace(new RegExp(phraseRx(h.p, 'gi').source + '[,]?\\s*', 'gi'), () => { edits.push({kind: 'drop'}); return ''; }); out = out.replace(/(^|[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); }
+      else out = out.replace(phraseRx(h.p, 'gi'), m => { edits.push({kind: 'specific'}); return '[be specific: ' + m + ']'; });
+    }
+    out = out.replace(/[ \t]{2,}/g, ' ').replace(/ ,/g, ',').replace(/,\s*,/g, ',').replace(/\(\s*\)/g, '');
+    const after = score(out.replace(/\[be specific: [^\]]*\]/g, '[fact]'), mode, null).score;
+    return { text: out, edits, after, facts: edits.filter(e => e.kind === 'specific').length };
+  }
+  $('humanize').onclick = () => {
+    const t = $('text').value; if (!t.trim()) return;
+    const m = mode(), before = score(t, m, $('company').value.trim() || null).score, r = humanize(t, m);
+    render(t, score(t, m, $('company').value.trim() || null));
+    $('hum').classList.remove('hidden');
+    $('humMeta').textContent = `score ${before} → ${r.after} once the brackets are filled; ${r.edits.length} edits, ${r.facts} places need a fact`;
+    $('humText').innerHTML = h(r.text).replace(/\[(be specific: [^\]]*|Open with[^\]]*|End on[^\]]*|Dear &lt;[^\]]*)\]/g, '<mark>[$1]</mark>');
+    $('hum').scrollIntoView({behavior: 'smooth', block: 'start'});
+    $('useHum').onclick = () => { $('text').value = r.text; $('text').scrollIntoView({behavior: 'smooth'}); };
+    $('copyHum').onclick = async () => { try { await navigator.clipboard.writeText(r.text); $('copyHum').textContent = 'Copied'; setTimeout(() => $('copyHum').textContent = 'Copy', 1500); } catch (e) {} };
+  };
+  $('text').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') $('run').click(); });
+})();
+</script>
+</body>
+</html>

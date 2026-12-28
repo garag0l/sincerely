@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke test (exit codes)
+        shell: bash
+        run: |
+          python scripts/sincerely.py examples/weak-letter.txt > /dev/null && { echo "expected non-zero on weak letter"; exit 1; } || echo "weak -> non-zero OK"
+          python scripts/sincerely.py examples/strong-letter.txt --company Northwind > /dev/null && echo "strong -> zero OK" || { echo "expected zero on strong letter"; exit 1; }
+          cmp scripts/tells.json web/tells.json

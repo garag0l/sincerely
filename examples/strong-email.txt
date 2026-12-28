@@ -1,0 +1,11 @@
+Subject: Security review for the payments service: two dates
+
+Dana,
+
+Can we do the payments review the week of January 12? I need two days of your team's time: one for the walkthrough of the new auth flow, one for the IAM roles the service uses. Monday and Wednesday would be ideal.
+
+Two things I need before then: read access to the payments-prod account and the current threat model doc, if one exists. If it doesn't, say so and I'll draft one from the architecture diagram you sent in November.
+
+Reply with the dates that work and I'll send the calendar holds.
+
+Jordan
